@@ -31,7 +31,7 @@ from myconet.spatial_swarm import (
     SpatialSwarmSocketAdapter,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "AnastomosisBridge",
@@ -60,3 +60,9 @@ __all__ = [
     "TrialOutcome",
     "verify_myconet_streaming_equivalence",
 ]
+
+from myconet.shuttle_v11 import (
+    BidirectionalShuttleState,
+    MycoNetV11Config,
+    MycoNetV11SocketAdapter,
+)
