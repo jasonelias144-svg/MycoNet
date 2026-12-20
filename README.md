@@ -69,6 +69,34 @@ Glion keeps its own copies: its release checks use them. Making the family
 independent of Glion would mean moving Glion's shared core (the Order-1
 interface and the composition engines) into a package both can use.
 
+## What the benchmarks measure
+
+Checked on 2026-12-20 against the code; the paths are under `glion-family/`.
+The mechanisms here are real code, but most of the comparisons that rank them
+are set by how the tests were written:
+
+- **Efficiency against TriNet, Involute and TriModal (Bricks 194 to 197).** Each
+  of MycoNet's small rules was designed for one of the test world's four
+  regimes. The contenders' observations include the true regime
+  (`sim_env/myconet_v11_ablation_engine.py`, line 83), and the priming rule was
+  retuned on this same test until the full model beat every ablation. The
+  ablation is a sound design check; it is not evidence of a general efficiency
+  advantage.
+- **MycoNet-2's 4.33x transport efficiency "matching the paper".** The baseline
+  is a six-nearest-neighbour graph with the same material, not a Delaunay
+  triangulation (`sim_env/myconet2_fricker_benchmark_b218.py`, lines 75 to 88),
+  so the figure is not directly comparable to the published one.
+- **MycoRouter under attack (Bricks 227 to 229).** Each expert's accuracy is a
+  fixed number (`fractal_chem/mycorouter2_sparse_moe_b227.py`, lines 355 to
+  362). The attacker labels its own answers (line 74), and the router
+  quarantines on that label (line 242). The "tagless" version checks every
+  answer against the true label (`fractal_chem/mycorouter2_stealth_hotswap_b228.py`,
+  line 377), so it needs ground truth at every step.
+
+The same applies across Glion; its
+[benchmark note](https://github.com/jasonelias144-svg/glion/blob/main/docs/WHAT_THE_BENCHMARKS_MEASURE.md)
+lists the rest.
+
 ## Credits
 
 Gemini (AI) designed and wrote MycoNet with Jason. Codex (AI) reconstructed the
