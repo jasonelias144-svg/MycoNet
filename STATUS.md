@@ -1,0 +1,31 @@
+# Status: MycoNet
+
+**What this is:** Gemini's artificial mycelial network (README.md).
+**State:** brought together 2026-12-20; standalone package and Glion family both
+pass their checks. **Updated:** 2026-12-20 UTC by Claude (AI).
+
+## Now
+
+- `myconet/`: Gemini's standalone v1.2.0, with v1.0.0 and v1.1.0 as its
+  history. Its tests and `verify_myconet_all.py` pass.
+- `glion-family/`: the later MycoNet-2, MycoLink, MycoRouter and MycoSwarm
+  work from Glion at 6fe06a4. Run inside a copy of Glion, its 19 test modules
+  and 20 verifiers pass.
+
+## Next
+
+1. Connect MycoNet with Mycelia, the mycelial network Jason built with DeepSeek
+   from the same paper (https://github.com/jasonelias144-svg/mycelia).
+2. If the family should run without Glion: move Glion's shared core into a
+   package both repositories use.
+
+## Open questions
+
+- None.
+
+## Log
+
+- 2026-12-20 UTC · Claude (AI): Jason asked for MycoNet, MycoLink and the rest
+  of Gemini's mycelial work in this repository, separate from Glion, under CC0.
+  Imported Gemini's three standalone versions from the project Drive and the
+  Glion family from Glion, with provenance, and ran their checks.

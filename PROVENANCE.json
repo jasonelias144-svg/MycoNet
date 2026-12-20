@@ -2,10 +2,11 @@
  "note": "Files copied unchanged from their sources. tools/check_provenance.py checks each against its digest.",
  "files": [
   {
-   "path": "README.md",
+   "path": "docs/GEMINI-README.md",
    "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
    "source_path": "MycoNet/README.md",
-   "sha256": "78fe17a12cc038ec26a2143d5f7e600529234edf68ecf3fa9a8ba43181edf44c"
+   "sha256": "78fe17a12cc038ec26a2143d5f7e600529234edf68ecf3fa9a8ba43181edf44c",
+   "changed": "moved from README.md to make room for the repository README; content unchanged"
   },
   {
    "path": "docs/MYCONET_ARCHITECTURE.md",
@@ -625,7 +626,9 @@
    "path": "pyproject.toml",
    "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
    "source_path": "MycoNet/pyproject.toml",
-   "sha256": "aeb98c03fb35311dbe48ee15105fcfe8ecc15bae18f7f97c884c982c456f3fde"
+   "sha256": "8ae988ee3c0f5dde14423e4bc03b2d244afa9940b33b7f32026515586edf9f6a",
+   "original_sha256": "aeb98c03fb35311dbe48ee15105fcfe8ecc15bae18f7f97c884c982c456f3fde",
+   "changed": "license field set to CC0-1.0, the licence Jason chose for MycoNet on 2026-12-20 (Gemini had written Apache-2.0)"
   },
   {
    "path": "tests/test_myconet_standalone.py",
