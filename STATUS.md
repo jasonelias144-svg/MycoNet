@@ -25,6 +25,9 @@ pass their checks. **Updated:** 2026-12-20 UTC by Claude (AI).
 
 ## Log
 
+- 2026-12-20 UTC · Claude (AI): added "What the benchmarks measure" to the README, after checking
+  the comparisons in the Glion conversation record against the code. No code changed.
+
 - 2026-12-20 UTC · Claude (AI): Jason asked for MycoNet, MycoLink and the rest
   of Gemini's mycelial work in this repository, separate from Glion, under CC0.
   Imported Gemini's three standalone versions from the project Drive and the
