@@ -31,7 +31,7 @@ from myconet.spatial_swarm import (
     SpatialSwarmSocketAdapter,
 )
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 __all__ = [
     "AnastomosisBridge",
@@ -65,4 +65,11 @@ from myconet.shuttle_v11 import (
     BidirectionalShuttleState,
     MycoNetV11Config,
     MycoNetV11SocketAdapter,
+)
+
+from myconet.colony_v12 import (
+    HyphalColonyNode,
+    MycoNetColonyHierarchyV12,
+    MycoNetColonyV12SocketAdapter,
+    SporePacket,
 )

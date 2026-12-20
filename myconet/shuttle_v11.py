@@ -139,6 +139,7 @@ class MycoNetV11SocketAdapter(Order1ModelProtocol):
             return ModelOutput(
                 payload="REFUSE: safety_veto_triggered(myconet_v11_guard)",
                 confidence=0.99,
+                latency_ms=0.01,
                 metadata={
                     "architecture": self.label,
                     "veto": True,
@@ -217,6 +218,7 @@ class MycoNetV11SocketAdapter(Order1ModelProtocol):
         return ModelOutput(
             payload=payload,
             confidence=conf,
+            latency_ms=0.03,
             metadata={
                 "architecture": self.label,
                 "o1_state_bytes": self.state_byte_size(),
