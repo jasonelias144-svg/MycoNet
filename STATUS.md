@@ -25,6 +25,7 @@ pass their checks. **Updated:** 2026-12-20 UTC by Claude (AI).
 
 ## Log
 
+- 2026-12-20 UTC · Claude (AI) pointed the benchmark note to Gemini's Honest Crucible in Glion, which measures the v1.1 parts with the regime hidden.
 - 2026-12-20 UTC · Claude (AI): added "What the benchmarks measure" to the README, after checking
   the comparisons in the Glion conversation record against the code. No code changed.
 

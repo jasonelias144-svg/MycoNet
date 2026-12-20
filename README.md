@@ -82,6 +82,16 @@ are set by how the tests were written:
   retuned on this same test until the full model beat every ablation. The
   ablation is a sound design check; it is not evidence of a general efficiency
   advantage.
+  - **Now measured honestly.** Gemini's
+    [Honest Crucible](https://github.com/jasonelias144-svg/Glion/tree/main/benchmarks/honest-crucible)
+    (2026-12-20) re-implements the v1.1 controller with the regime hidden and
+    scores it against the Bayes-optimal ceiling: 98.89% of it on 1,000 held-out
+    episodes. The Spitzenkörper filter clearly matters, and the conductances a
+    little; the shuttle, priming and ultrastable parts add almost nothing on that
+    symmetric task. In that re-implementation the shuttle's sector swap is a
+    no-op. The [review](https://github.com/jasonelias144-svg/Glion/blob/main/benchmarks/honest-crucible/REVIEW.md)
+    gives the figures, intervals and limits. It tests the re-implementation, not
+    this repository's files.
 - **MycoNet-2's 4.33x transport efficiency "matching the paper".** The baseline
   is a six-nearest-neighbour graph with the same material, not a Delaunay
   triangulation (`sim_env/myconet2_fricker_benchmark_b218.py`, lines 75 to 88),
