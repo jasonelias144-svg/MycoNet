@@ -1,0 +1,646 @@
+{
+ "note": "Files copied unchanged from their sources. tools/check_provenance.py checks each against its digest.",
+ "files": [
+  {
+   "path": "docs/GEMINI-README.md",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/README.md",
+   "sha256": "78fe17a12cc038ec26a2143d5f7e600529234edf68ecf3fa9a8ba43181edf44c",
+   "changed": "moved from README.md to make room for the repository README; content unchanged"
+  },
+  {
+   "path": "docs/MYCONET_ARCHITECTURE.md",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/docs/MYCONET_ARCHITECTURE.md",
+   "sha256": "31758ffa9c34b5bfbe7f31702eab6fc0c9c5a2d33503084bb04f4b33879f4bcc"
+  },
+  {
+   "path": "glion-family/docs/MYCONET_ARCHITECTURE.md",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "docs/MYCONET_ARCHITECTURE.md",
+   "sha256": "31758ffa9c34b5bfbe7f31702eab6fc0c9c5a2d33503084bb04f4b33879f4bcc"
+  },
+  {
+   "path": "glion-family/fractal_chem/mycolink_cmn_protocol_b222.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/mycolink_cmn_protocol_b222.py",
+   "sha256": "6dca53299d7c20014f3ef25a1421dd5486981bc9cba25359efe6f33e36e91df4"
+  },
+  {
+   "path": "glion-family/fractal_chem/mycolink_spore_weather_b224.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/mycolink_spore_weather_b224.py",
+   "sha256": "bdbe5dfefa8a67708300a2aece5f097ea5cfe5db57f47f45daa1cfefdafcfaca"
+  },
+  {
+   "path": "glion-family/fractal_chem/myconet2_adaptive_network.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/myconet2_adaptive_network.py",
+   "sha256": "a5ec09315267d7683160b1ed90d59ba62d5dc8be0205367e29c72e7c3bd19e43"
+  },
+  {
+   "path": "glion-family/fractal_chem/myconet2_fungal_computer_b219.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/myconet2_fungal_computer_b219.py",
+   "sha256": "7bf51a6f137f90cec40cb5076dbd58bef3919f8421f2eebec586a7b67fe40b8d"
+  },
+  {
+   "path": "glion-family/fractal_chem/myconet2_fungal_logic_b220.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/myconet2_fungal_logic_b220.py",
+   "sha256": "26b75f16f873ab23e521600658b0953f41173fabbad1a2f333d8203ec9f04081"
+  },
+  {
+   "path": "glion-family/fractal_chem/myconet2_multiscale_biophysics_b221.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/myconet2_multiscale_biophysics_b221.py",
+   "sha256": "99264684bb44e825bde3e4b3841e104a2505eda12bd21f3416dc0c8098d20cf2"
+  },
+  {
+   "path": "glion-family/fractal_chem/myconet2_unified_core_b226.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/myconet2_unified_core_b226.py",
+   "sha256": "3053935a23cf875524f3ad0e39f77d19f1963ab69cde788ac4b29811381ecfb9"
+  },
+  {
+   "path": "glion-family/fractal_chem/myconet_anastomosis_commons.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/myconet_anastomosis_commons.py",
+   "sha256": "f951e590c16e2f6f6f522ffe969c4d37c1796ab31c5e353c04faea4cda84d52e"
+  },
+  {
+   "path": "glion-family/fractal_chem/myconet_base_network.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/myconet_base_network.py",
+   "sha256": "ad34cb7ceb0e21b0173e0b5ca8c6e99e6656407314f4d4c5cea98c8ff3d3dc5d"
+  },
+  {
+   "path": "glion-family/fractal_chem/myconet_colony_v12.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/myconet_colony_v12.py",
+   "sha256": "5e8080363ae66cfdd9ef9713face7561896a61948dc457eda336d8ccea5be33c"
+  },
+  {
+   "path": "glion-family/fractal_chem/myconet_efficiency_v11.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/myconet_efficiency_v11.py",
+   "sha256": "83b8d8ad8b5573f69d58183277caf3a059c49191275cf8393257d776b13bc1c8"
+  },
+  {
+   "path": "glion-family/fractal_chem/myconet_sequential_learning.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/myconet_sequential_learning.py",
+   "sha256": "b3b04346e772b1d4ff8eeb81447c6eb85cb66e0a9650278db521f01dec0b8232"
+  },
+  {
+   "path": "glion-family/fractal_chem/myconet_spatial_swarm.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/myconet_spatial_swarm.py",
+   "sha256": "d02d11cb6cd411a35a8b240da783d360b222b98226bc015874fafb35a0e76726"
+  },
+  {
+   "path": "glion-family/fractal_chem/mycorouter22_federated_b229.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/mycorouter22_federated_b229.py",
+   "sha256": "f3cb65a51f7eab31f3af6699af4252a6ce81bbc2d84392c62bbf677ad4878a21"
+  },
+  {
+   "path": "glion-family/fractal_chem/mycorouter2_sparse_moe_b227.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/mycorouter2_sparse_moe_b227.py",
+   "sha256": "47bf11858118c4be57c5211a8e407cc0ef29ca8d1245c19f9d79e11eae7233e8"
+  },
+  {
+   "path": "glion-family/fractal_chem/mycorouter2_stealth_hotswap_b228.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/mycorouter2_stealth_hotswap_b228.py",
+   "sha256": "8058ee10449edaa0e7ee9bac908db707ebfb7ce70ee5719b78fe63960165fbf6"
+  },
+  {
+   "path": "glion-family/fractal_chem/mycoswarm_dag_checkpoint_b231.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/mycoswarm_dag_checkpoint_b231.py",
+   "sha256": "60c67d159adc6bd09e49f316ec30f0d178e544c2b7bfd160d5d252dea43ff329"
+  },
+  {
+   "path": "glion-family/fractal_chem/mycoswarm_dag_coordinator_b230.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/mycoswarm_dag_coordinator_b230.py",
+   "sha256": "ba2118012b47dff71236002784bd4ed6969ffa9ae47472957c86cda932254f83"
+  },
+  {
+   "path": "glion-family/fractal_chem/mycoswarm_dag_sekrst_v3_b234.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "fractal_chem/mycoswarm_dag_sekrst_v3_b234.py",
+   "sha256": "eb52d73ca2334d09a1d382cb8aaff186b3cc40e7e3e66ec2011b5e66d408f93b"
+  },
+  {
+   "path": "glion-family/sim_env/glion_myco_colony_16.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/glion_myco_colony_16.py",
+   "sha256": "62915b21621e7730e071c6b906e8811a7966efa15e37b00ee339e15447c620b1"
+  },
+  {
+   "path": "glion-family/sim_env/glion_myconet_anastomosis_engine.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/glion_myconet_anastomosis_engine.py",
+   "sha256": "82af4dead4e990b5d2d00f3a0c0b12c493ff1ca9ef84f82c3ccf5182e94005b6"
+  },
+  {
+   "path": "glion-family/sim_env/glion_myconet_hybrid_engine.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/glion_myconet_hybrid_engine.py",
+   "sha256": "c533615160cd7fdbc822fd933956269ca10c1a8590cf6c255e97b59047fb2d14"
+  },
+  {
+   "path": "glion-family/sim_env/glion_myconet_sequential_learning_engine.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/glion_myconet_sequential_learning_engine.py",
+   "sha256": "c07496a1bc44f6a97d65c68e054577114efc90c3827eca45440aefe474b2e1d4"
+  },
+  {
+   "path": "glion-family/sim_env/glion_myconet_wound_healing_engine.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/glion_myconet_wound_healing_engine.py",
+   "sha256": "146094ffcb5ad4cff266eafd7cb08462ca96a40270886c390689bead0eaca8ba"
+  },
+  {
+   "path": "glion-family/sim_env/glion_neuromod_mycorrhizal_ecosystem.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/glion_neuromod_mycorrhizal_ecosystem.py",
+   "sha256": "29521cb11b2bde99abe02d7a67701e85e5d1376448d6e0bab06b1e6323450874"
+  },
+  {
+   "path": "glion-family/sim_env/mycolink_cmn_benchmark_b222.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/mycolink_cmn_benchmark_b222.py",
+   "sha256": "d325469d5a0aa80ba4761b790a1da8ff8655e25837b88115fc797e4f04e9ff10"
+  },
+  {
+   "path": "glion-family/sim_env/myconet2_champion_showdown_b226.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/myconet2_champion_showdown_b226.py",
+   "sha256": "3a947f15fa7554538e61cc23af0142d26ceae478c1e8436f5f7d4bbb03def97e"
+  },
+  {
+   "path": "glion-family/sim_env/myconet2_fricker_benchmark_b218.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/myconet2_fricker_benchmark_b218.py",
+   "sha256": "51d84b0d1d0507095e7989eaabf25c6f8679577cc2c58bfb84d15dfc33d23adf"
+  },
+  {
+   "path": "glion-family/sim_env/myconet2_fungal_computer_benchmark_b219.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/myconet2_fungal_computer_benchmark_b219.py",
+   "sha256": "6358bedb8055e2690ab8fe3438d423b4b6385ee900d7bf9ccb0b0044a274efdb"
+  },
+  {
+   "path": "glion-family/sim_env/myconet2_fungal_logic_benchmark_b220.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/myconet2_fungal_logic_benchmark_b220.py",
+   "sha256": "6f4bc362281d2d33e4444f54f466f4f793fb6de2322a2ecd4d017529caf395f7"
+  },
+  {
+   "path": "glion-family/sim_env/myconet2_multiscale_biophysics_benchmark_b221.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/myconet2_multiscale_biophysics_benchmark_b221.py",
+   "sha256": "2d2cc2a52d9eacac1b330376dab0fe9bfd0e1f7a71b25a1fb24a78b28e5d96d0"
+  },
+  {
+   "path": "glion-family/sim_env/myconet_v11_ablation_engine.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/myconet_v11_ablation_engine.py",
+   "sha256": "62965ea21ebbb1670d30e43e17db246b8e3b58bb5b5ea845e5b5695779fcbe9b"
+  },
+  {
+   "path": "glion-family/sim_env/mycorouter22_federated_benchmark_b229.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/mycorouter22_federated_benchmark_b229.py",
+   "sha256": "5150b50dda1b1aa5d5f0eef14762e65e57d3eb9cb61373b625c3f31d1be99f10"
+  },
+  {
+   "path": "glion-family/sim_env/mycorouter2_sparse_moe_benchmark_b227.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/mycorouter2_sparse_moe_benchmark_b227.py",
+   "sha256": "e78a9ed43f6581af1168bb178e6f827cc8cc773264893f06cc591edf5876bbe2"
+  },
+  {
+   "path": "glion-family/sim_env/mycorouter2_stealth_hotswap_benchmark_b228.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/mycorouter2_stealth_hotswap_benchmark_b228.py",
+   "sha256": "abf22f9644ca8c788e9fc0ea0a16b39b8c892e8ace7f2b895c861ab33154466a"
+  },
+  {
+   "path": "glion-family/sim_env/mycoswarm_dag_benchmark_b230.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/mycoswarm_dag_benchmark_b230.py",
+   "sha256": "82af09ed9adeb5df7418c1273a2ec416281b232a745b84e6334c3afe7b0eaa2b"
+  },
+  {
+   "path": "glion-family/sim_env/mycoswarm_dag_checkpoint_benchmark_b231.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/mycoswarm_dag_checkpoint_benchmark_b231.py",
+   "sha256": "191c1bc00216e823c98c801f611468850a370fb4ed126c0f26b12f0c4d6b9025"
+  },
+  {
+   "path": "glion-family/sim_env/mycoswarm_dag_sekrst_v3_benchmark_b234.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/mycoswarm_dag_sekrst_v3_benchmark_b234.py",
+   "sha256": "0e657385262355513e22289dd5641cd4589f70e1bbfc2459a4d89d0f421a6a29"
+  },
+  {
+   "path": "glion-family/sim_env/wayfarer_mycolink_island_biosphere_b223.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/wayfarer_mycolink_island_biosphere_b223.py",
+   "sha256": "74516e7e1ddf321b976814883f8b903ac3c9be66efa9253c1125ed0f7d4b7ab1"
+  },
+  {
+   "path": "glion-family/sim_env/wayfarer_mycolink_spore_weather_benchmark_b224.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "sim_env/wayfarer_mycolink_spore_weather_benchmark_b224.py",
+   "sha256": "f1189e433f74f687a8c861bf83a8fe568772447802e726bfea1b86a7b5ac36b9"
+  },
+  {
+   "path": "glion-family/tests/test_glion_myco_colony16.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_glion_myco_colony16.py",
+   "sha256": "a072eaa25cfccd7fce61068b01df3f6d202c9ad7bad121271d4654c172a1235e"
+  },
+  {
+   "path": "glion-family/tests/test_glion_myconet_anastomosis.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_glion_myconet_anastomosis.py",
+   "sha256": "1d93ba930e3fef79b3cef8be54dbf3291de762c51ebdbb72f018c43bf32fb3f9"
+  },
+  {
+   "path": "glion-family/tests/test_glion_myconet_hybrids.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_glion_myconet_hybrids.py",
+   "sha256": "d0b74cac0f5ec232e97befbf87b8ae34cb1393adabb0eb426df4fe2d95e6673c"
+  },
+  {
+   "path": "glion-family/tests/test_glion_myconet_sequential_learning.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_glion_myconet_sequential_learning.py",
+   "sha256": "efa430ee0147f64e5106ee02af7e39308359f17cc363c94de4011b371b8bb32d"
+  },
+  {
+   "path": "glion-family/tests/test_glion_myconet_wound_healing.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_glion_myconet_wound_healing.py",
+   "sha256": "85aafea17efad81daebfcff5447bb4780b0516c031ddc8675fc33679c50df602"
+  },
+  {
+   "path": "glion-family/tests/test_mycolink_cmn_b222.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_mycolink_cmn_b222.py",
+   "sha256": "9fac8b5c6f02f248ac519f5e9b77bd0444a78a6bb69764882d8798a62d338d4e"
+  },
+  {
+   "path": "glion-family/tests/test_mycolink_island_biosphere_b223.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_mycolink_island_biosphere_b223.py",
+   "sha256": "49a468b16d8f01ff9e03790edbfca2d6ca32204c12ce5621a79e5a9ac5de39bc"
+  },
+  {
+   "path": "glion-family/tests/test_mycolink_spore_weather_b224.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_mycolink_spore_weather_b224.py",
+   "sha256": "7e514b7196770523463d109a692775d7b76e7192da22a9d25828b66391731652"
+  },
+  {
+   "path": "glion-family/tests/test_myconet2_champion_showdown_b226.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_myconet2_champion_showdown_b226.py",
+   "sha256": "71ab23420f4eef6f4f168a4f59b66e16c00e1a521a95b9fe8c04215ab635ca87"
+  },
+  {
+   "path": "glion-family/tests/test_myconet2_fricker_b218.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_myconet2_fricker_b218.py",
+   "sha256": "1a6fe72d29d7af6fc82c468fa493093abfb41eb8b84c867e3c91c9ccb8480d98"
+  },
+  {
+   "path": "glion-family/tests/test_myconet_v11_efficiency.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_myconet_v11_efficiency.py",
+   "sha256": "31a9d038c66aa8c133fdfb3e6f943efd9829ec1822dbbc216325106dfa929e73"
+  },
+  {
+   "path": "glion-family/tests/test_myconet_v12_colony.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_myconet_v12_colony.py",
+   "sha256": "b143bb010cb504cb878606e203065496e0f6184c15720c14021cd3ced2dcf316"
+  },
+  {
+   "path": "glion-family/tests/test_mycorouter22_federated_b229.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_mycorouter22_federated_b229.py",
+   "sha256": "44daee36d0596cb23a0a5b2489d658ef0a167fd81820c0446e824fb65fad0f47"
+  },
+  {
+   "path": "glion-family/tests/test_mycorouter2_sparse_moe_b227.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_mycorouter2_sparse_moe_b227.py",
+   "sha256": "1e65d65ad689b931ee5c2a49937600405c1b73a887fce7f691a1b31775b26f07"
+  },
+  {
+   "path": "glion-family/tests/test_mycorouter2_stealth_hotswap_b228.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_mycorouter2_stealth_hotswap_b228.py",
+   "sha256": "4524d4267fdcc13402dd657f1387d2cee2b9cdfa8add427e70bbedc1011b5b76"
+  },
+  {
+   "path": "glion-family/tests/test_mycorrhizal_ecosystem_b199.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_mycorrhizal_ecosystem_b199.py",
+   "sha256": "0598a85d91e60f9808027fc64a8bb84421538525d96a0e6ab6a2d6f0fb577b14"
+  },
+  {
+   "path": "glion-family/tests/test_mycoswarm_dag_b230.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_mycoswarm_dag_b230.py",
+   "sha256": "2b93ec80d22d30ad998d29d8e967980378c5d5dd17d704c36e9124a23ac1b8b3"
+  },
+  {
+   "path": "glion-family/tests/test_mycoswarm_dag_checkpoint_b231.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_mycoswarm_dag_checkpoint_b231.py",
+   "sha256": "477c94db151d6b61ab6f30c31f7abaf135b670b719d88a81e5a7e1143025f6d7"
+  },
+  {
+   "path": "glion-family/tests/test_mycoswarm_dag_sekrst_v3_b234.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "tests/test_mycoswarm_dag_sekrst_v3_b234.py",
+   "sha256": "fb91fcd936b18c2a145c737045f2211a1947cfe379b3bd71940efb472d72b947"
+  },
+  {
+   "path": "glion-family/verify_v720_glion_myco_colony16_crucible.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v720_glion_myco_colony16_crucible.py",
+   "sha256": "39d04fff6cdb3afe72590bd654667a074d3f434521ca85b963dbb68d031ef544"
+  },
+  {
+   "path": "glion-family/verify_v720_glion_myconet_hybrids.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v720_glion_myconet_hybrids.py",
+   "sha256": "87fcf44e6a7c1dc43145b7b109a5873b3e093467013eff1aa07654883dcf8169"
+  },
+  {
+   "path": "glion-family/verify_v720_myconet_anastomosis.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v720_myconet_anastomosis.py",
+   "sha256": "742cbefffc53a51fff9780b4a98b8f627f60592f80a56df25927fe7ca05e6797"
+  },
+  {
+   "path": "glion-family/verify_v720_myconet_freeze.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v720_myconet_freeze.py",
+   "sha256": "a6b75ad9ce67ed8d993eddefb1b6bc0275382a0c5ebc8d65cbba689a97e5599c"
+  },
+  {
+   "path": "glion-family/verify_v720_myconet_sequential_learning.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v720_myconet_sequential_learning.py",
+   "sha256": "26236fac3a95b1beb262fb6cd12c9ba475b932feaf5b27e08990bcb6cb23a09e"
+  },
+  {
+   "path": "glion-family/verify_v720_myconet_v11_efficiency.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v720_myconet_v11_efficiency.py",
+   "sha256": "ebc640f537783de265422f22eb9be5c6fef7851ccc8262886fabb4f9ec9d9a30"
+  },
+  {
+   "path": "glion-family/verify_v720_myconet_v12_colony.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v720_myconet_v12_colony.py",
+   "sha256": "2383f06e679b01d1ef3c9ae4596e3c04b15eb3b47abb7536f2819b5bf1fc8885"
+  },
+  {
+   "path": "glion-family/verify_v720_myconet_wound_healing.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v720_myconet_wound_healing.py",
+   "sha256": "c964b82dd7fdb701ca65f00a6a2b3342dd85dabc38bb60bae3913eb82243da01"
+  },
+  {
+   "path": "glion-family/verify_v730_mycorrhizal_ecosystem_b199.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v730_mycorrhizal_ecosystem_b199.py",
+   "sha256": "e97caf5c12fe538df8adf01988f526c26406f561726edb3fa30ab9bad32e709f"
+  },
+  {
+   "path": "glion-family/verify_v770_mycolink_cmn_b222.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v770_mycolink_cmn_b222.py",
+   "sha256": "19e423724a769714c2740470cf3fa365d5f7da3b5a13e8e178c7eeaec9c5f1e1"
+  },
+  {
+   "path": "glion-family/verify_v770_mycolink_island_biosphere_b223.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v770_mycolink_island_biosphere_b223.py",
+   "sha256": "4c69f29730a6cb5be57ac4b3db1f596f530db98057960c10c45521cf78fa8510"
+  },
+  {
+   "path": "glion-family/verify_v770_mycolink_spore_weather_b224.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v770_mycolink_spore_weather_b224.py",
+   "sha256": "ba117d94cc70d42b9d754c05960c7a92cca6de3a669c0daf7746d0e2ade3dd62"
+  },
+  {
+   "path": "glion-family/verify_v770_myconet2_fricker_b218.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v770_myconet2_fricker_b218.py",
+   "sha256": "fd0841869589ec581a7e6d5a262c789af3d27b4042efda8c4acf6ee05f7f7ed4"
+  },
+  {
+   "path": "glion-family/verify_v780_myconet2_champion_showdown_b226.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v780_myconet2_champion_showdown_b226.py",
+   "sha256": "f1d907f63d3cdee00b1fc0abfeb5f5867b9f4bef918e6bf55a9494fb7c2d839d"
+  },
+  {
+   "path": "glion-family/verify_v780_mycorouter22_federated_b229.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v780_mycorouter22_federated_b229.py",
+   "sha256": "e48d850eaa51fb880a8e58437392ad87aa7a614fc1f00a95702e749831628b1e"
+  },
+  {
+   "path": "glion-family/verify_v780_mycorouter2_sparse_moe_b227.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v780_mycorouter2_sparse_moe_b227.py",
+   "sha256": "1dc16596017854a5592b2d6809adedebc250189735a5760b42ac19795c3c6b98"
+  },
+  {
+   "path": "glion-family/verify_v780_mycorouter2_stealth_hotswap_b228.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v780_mycorouter2_stealth_hotswap_b228.py",
+   "sha256": "13ae22addae000079584a7077b8800060e68a3252c1401d9129c0f641860518e"
+  },
+  {
+   "path": "glion-family/verify_v780_mycoswarm_dag_b230.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v780_mycoswarm_dag_b230.py",
+   "sha256": "fdbf6e3a81f1df9ba101a14b26b6ea37307fb45a417b11c835c347a1fccacd7a"
+  },
+  {
+   "path": "glion-family/verify_v780_mycoswarm_dag_checkpoint_b231.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v780_mycoswarm_dag_checkpoint_b231.py",
+   "sha256": "fef1926a70aafd557b912e28758cdcfd11676e2a7a953347e8209804f88635ea"
+  },
+  {
+   "path": "glion-family/verify_v790_mycoswarm_dag_sekrst_v3_b234.py",
+   "source_repository": "jasonelias144-svg/glion",
+   "source_commit": "6fe06a49ea9fa1bcb7fd52f8b9014ed05465aeb6",
+   "source_path": "verify_v790_mycoswarm_dag_sekrst_v3_b234.py",
+   "sha256": "69a1eafc05f3bd7e039dbce74b79613b9ad7e78726e7c282ad1e1f6038ddb22a"
+  },
+  {
+   "path": "myconet/__init__.py",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/myconet/__init__.py",
+   "sha256": "17a415429e69e43aa1340f1e78c0d57f1680a6da2378b1cd4236500856169210"
+  },
+  {
+   "path": "myconet/anastomosis.py",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/myconet/anastomosis.py",
+   "sha256": "a6bfe3dbb605c1c9affb7625a4853b3da259c7dec50b1506c59149fccf7735d1"
+  },
+  {
+   "path": "myconet/colony_v12.py",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/myconet/colony_v12.py",
+   "sha256": "ba2bf993e2a3013f4203483e0af7e7eca099dbea8ed8793783ba732f4d816e96"
+  },
+  {
+   "path": "myconet/core.py",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/myconet/core.py",
+   "sha256": "e6be51e8515c53a00f354b76c67e57c3902a667c0d3790d7b593fb2a4318bef2"
+  },
+  {
+   "path": "myconet/protocol.py",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/myconet/protocol.py",
+   "sha256": "b390869488b33cf955d5101435a17e80d6cc072dfc359d622bfa29fe9902d49f"
+  },
+  {
+   "path": "myconet/sequential_learning.py",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/myconet/sequential_learning.py",
+   "sha256": "fd9f14cc63ee52c1df76b0cdc681455f97d071ceb9b939f1e822e357ff547589"
+  },
+  {
+   "path": "myconet/shuttle_v11.py",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/myconet/shuttle_v11.py",
+   "sha256": "867b78cc445799bcbae39676579aab9af6e41728655c17a64d5b1956eec43b9d"
+  },
+  {
+   "path": "myconet/spatial_swarm.py",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/myconet/spatial_swarm.py",
+   "sha256": "4230931d6ca9ed381af0493fa2a6b842783065ebccb0656f7cfa205c92440f3d"
+  },
+  {
+   "path": "pyproject.toml",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/pyproject.toml",
+   "sha256": "8ae988ee3c0f5dde14423e4bc03b2d244afa9940b33b7f32026515586edf9f6a",
+   "original_sha256": "aeb98c03fb35311dbe48ee15105fcfe8ecc15bae18f7f97c884c982c456f3fde",
+   "changed": "license field set to CC0-1.0, the licence Jason chose for MycoNet on 2026-12-20 (Gemini had written Apache-2.0)"
+  },
+  {
+   "path": "tests/test_myconet_standalone.py",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/tests/test_myconet_standalone.py",
+   "sha256": "42ec73a81aa3644c77301d4f81786dcd7bc896afd6d1335e863a3c5ff4cb45be"
+  },
+  {
+   "path": "verify_myconet_all.py",
+   "source": "02-MycoNet-and-Chem-Lang.zip (project Drive, History_Reading_Copies_01, file 1Jad6hF48I0wbhMaTiW1glIr3pXif4rIN), member MycoNet/myconet_v1.2.0_standalone_repo.zip",
+   "source_path": "MycoNet/verify_myconet_all.py",
+   "sha256": "cc9c6c710eef65065ef8398f253026dc32dae7bb33128b2ba5e318d70df305fa"
+  }
+ ]
+}
