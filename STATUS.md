@@ -15,9 +15,9 @@ pass their checks. **Updated:** 2026-12-20 UTC by Claude (AI).
 ## Next
 
 1. Connect MycoNet with Mycelia, the mycelial network Jason built with DeepSeek
-   from the same paper (https://github.com/jasonelias144-svg/mycelia).
+   from the same paper (https://github.com/jasonelias144-svg/mycelia). (OP-46)
 2. If the family should run without Glion: move Glion's shared core into a
-   package both repositories use.
+   package both repositories use. (OP-47)
 
 ## Open questions
 
@@ -25,6 +25,7 @@ pass their checks. **Updated:** 2026-12-20 UTC by Claude (AI).
 
 ## Log
 
+- 2026-12-21 UTC · Claude (AI): the Next items name their task-board IDs (P11).
 - 2026-12-20 UTC · Claude (AI) pointed the benchmark note to Gemini's Honest Crucible in Glion, which measures the v1.1 parts with the regime hidden.
 - 2026-12-20 UTC · Claude (AI): added "What the benchmarks measure" to the README, after checking
   the comparisons in the Glion conversation record against the code. No code changed.
