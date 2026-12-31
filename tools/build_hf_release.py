@@ -19,11 +19,15 @@ stops, and writes nothing, if any output folder may not be replaced, or if a
 card has a relative link that does not resolve inside its folder or to a file
 tracked at the commit. The links it checks are Markdown inline links written
 on one line, link definitions on a line of their own, and HTML src and href
-attributes inside a tag, quoted or not; other forms (srcset, a link split across lines, a
-definition inside a list item) are not checked. It replaces an output folder
-only if that folder is empty or holds an unchanged earlier build (no .git, and
-an HF_RELEASE.json that lists every other file in it, apart from .cache/, with
-its SHA-256); it never touches this repository's own folder or any folder above it.
+attributes inside a tag, quoted or not. Other forms are not checked: srcset, a
+link split across lines, a definition inside a list item, and a tag with a ">"
+inside an attribute value.
+
+It replaces an output folder only if that folder is empty or holds an
+unchanged earlier build: no .git, and an HF_RELEASE.json that lists every
+other file in it with its SHA-256. Files under .cache/ need not be listed;
+they are cleared with the rest. It never touches this repository's own folder
+or any folder above it.
 
 Run from the repository root (a relative --out is taken from the root):
 
@@ -56,7 +60,7 @@ TITLE = r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?"
 INLINE = re.compile(r"(!?)(\[[^\]]*\])\(\s*(<[^>]*>|[^)\s]+)(" + TITLE + r"\s*)\)")
 REFDEF = re.compile(r"^( {0,3}(?:>\s?)*\s{0,3}\[(?!\^)[^\]]+\]:\s*)(<[^>]*>|\S+)(" + TITLE + r")\s*$")
 ANY_LINK = re.compile(r"\]\(\s*<?([^)\s>]+)>?")
-HTML_TAG = re.compile(r"<[A-Za-z][^>]*>")
+HTML_TAG = re.compile(r"<[A-Za-z][A-Za-z0-9-]*(?=[\s/>])[^>]*>")
 HTML_LINK = re.compile(r"""\b(?:src|href)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>"'`=<]+))""", re.I)
 
 
@@ -194,8 +198,8 @@ def card_links(card: str) -> list:
         ranges = spans(line)
         targets = [m.group(1) for m in ANY_LINK.finditer(line) if not in_spans(m.start(), ranges)]
         for tag in HTML_TAG.finditer(line):
-            if not in_spans(tag.start(), ranges):
-                targets += [next(g for g in m.groups() if g) for m in HTML_LINK.finditer(tag.group(0))]
+            targets += [next(g for g in m.groups() if g) for m in HTML_LINK.finditer(tag.group(0))
+                        if not in_spans(tag.start() + m.start(), ranges)]
         d = REFDEF.match(line)
         if d and not ranges:
             targets.append(d.group(2).strip("<>"))

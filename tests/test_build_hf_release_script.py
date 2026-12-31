@@ -166,8 +166,9 @@ class Relink(unittest.TestCase):
     def test_card_links_include_html(self) -> None:
         mod = load_script()
         links = mod.card_links('<a href="STATUS.md">s</a> <img src=\'docs/x.png\'> <a href=up.md>u</a> `<a href="no.md">`'
-                               ' [w](https://e.org/p?href=docs) use src=foo')
-        self.assertEqual(links, ["STATUS.md", "docs/x.png", "up.md"])
+                               ' [w](https://e.org/p?href=docs) use src=foo <https://e.org/?href=auto>'
+                               ' if a <b then `<a href="no2.md">` <a href="two.md" src="three.md">')
+        self.assertEqual(links, ["STATUS.md", "docs/x.png", "up.md", "two.md", "three.md"])
 
     def test_unresolvable_links_reported(self) -> None:
         _, bad = self.relink("[up](../x.md) [gone](missing.md)")
