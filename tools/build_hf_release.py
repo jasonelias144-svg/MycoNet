@@ -19,11 +19,11 @@ stops, and writes nothing, if any output folder may not be replaced, or if a
 card has a relative link that does not resolve inside its folder or to a file
 tracked at the commit. The links it checks are Markdown inline links written
 on one line, link definitions on a line of their own, and HTML src and href
-attributes, quoted or not; other forms (srcset, a link split across lines, a
+attributes inside a tag, quoted or not; other forms (srcset, a link split across lines, a
 definition inside a list item) are not checked. It replaces an output folder
 only if that folder is empty or holds an unchanged earlier build (no .git, and
-an HF_RELEASE.json that lists every other file in it with its SHA-256); it
-never touches this repository's own folder or any folder above it.
+an HF_RELEASE.json that lists every other file in it, apart from .cache/, with
+its SHA-256); it never touches this repository's own folder or any folder above it.
 
 Run from the repository root (a relative --out is taken from the root):
 
@@ -56,6 +56,7 @@ TITLE = r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?"
 INLINE = re.compile(r"(!?)(\[[^\]]*\])\(\s*(<[^>]*>|[^)\s]+)(" + TITLE + r"\s*)\)")
 REFDEF = re.compile(r"^( {0,3}(?:>\s?)*\s{0,3}\[(?!\^)[^\]]+\]:\s*)(<[^>]*>|\S+)(" + TITLE + r")\s*$")
 ANY_LINK = re.compile(r"\]\(\s*<?([^)\s>]+)>?")
+HTML_TAG = re.compile(r"<[A-Za-z][^>]*>")
 HTML_LINK = re.compile(r"""\b(?:src|href)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>"'`=<]+))""", re.I)
 
 
@@ -192,8 +193,9 @@ def card_links(card: str) -> list:
             continue
         ranges = spans(line)
         targets = [m.group(1) for m in ANY_LINK.finditer(line) if not in_spans(m.start(), ranges)]
-        targets += [next(g for g in m.groups() if g) for m in HTML_LINK.finditer(line)
-                    if not in_spans(m.start(), ranges)]
+        for tag in HTML_TAG.finditer(line):
+            if not in_spans(tag.start(), ranges):
+                targets += [next(g for g in m.groups() if g) for m in HTML_LINK.finditer(tag.group(0))]
         d = REFDEF.match(line)
         if d and not ranges:
             targets.append(d.group(2).strip("<>"))
@@ -220,7 +222,7 @@ def plan_release(rel: dict, github: str, owner: str, commit: str, tracked: list)
     known = set(tracked)
     for dest, src in plan.items():
         safe_dest(dest)
-        if dest.split("/")[0] in ("README.md", "HF_RELEASE.json"):
+        if dest.split("/")[0].lower() in ("readme.md", "hf_release.json"):
             raise BuildError(f"{rel['name']}: {dest!r} clashes with a file the build writes")
         if any(other.startswith(dest + "/") for other in plan):
             raise BuildError(f"{rel['name']}: {dest!r} is both a file and a folder")

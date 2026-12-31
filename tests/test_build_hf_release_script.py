@@ -84,7 +84,7 @@ class OutputGuard(unittest.TestCase):
             mod.plan_release({"name": "X", "only": "a/", "extra": {"HF_RELEASE.json": "a/x"}}, "o/r", "OWNER", "c0ffee", ["a/x"])
         with self.assertRaises(mod.BuildError):
             mod.plan_release({"name": "X", "only": "a/", "extra": {"b": "a/x"}}, "o/r", "OWNER", "c0ffee", ["a/b/c", "a/x"])
-        for reserved in ("README.md/x", "HF_RELEASE.json/x"):
+        for reserved in ("README.md/x", "HF_RELEASE.json/x", "readme.md", "Hf_Release.json/x"):
             with self.assertRaisesRegex(mod.BuildError, "clashes"):
                 mod.plan_release({"name": "X", "only": "a/", "extra": {reserved: "a/x"}}, "o/r", "OWNER", "c0ffee", ["a/x"])
         with self.assertRaises(mod.BuildError):
@@ -165,7 +165,8 @@ class Relink(unittest.TestCase):
 
     def test_card_links_include_html(self) -> None:
         mod = load_script()
-        links = mod.card_links('<a href="STATUS.md">s</a> <img src=\'docs/x.png\'> <a href=up.md>u</a> `<a href="no.md">`')
+        links = mod.card_links('<a href="STATUS.md">s</a> <img src=\'docs/x.png\'> <a href=up.md>u</a> `<a href="no.md">`'
+                               ' [w](https://e.org/p?href=docs) use src=foo')
         self.assertEqual(links, ["STATUS.md", "docs/x.png", "up.md"])
 
     def test_unresolvable_links_reported(self) -> None:
