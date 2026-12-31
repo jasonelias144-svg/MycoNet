@@ -92,10 +92,10 @@ are set by how the tests were written:
     no-op. The [review](https://github.com/jasonelias144-svg/Glion/blob/main/benchmarks/honest-crucible/REVIEW.md)
     gives the figures, intervals and limits. It tests the re-implementation, not
     this repository's files.
-- **MycoNet-2's 4.33x transport efficiency "matching the paper".** The baseline
+- **MycoNet-2's transport efficiency, said to match the paper.** The baseline
   is a six-nearest-neighbour graph with the same material, not a Delaunay
   triangulation (`sim_env/myconet2_fricker_benchmark_b218.py`, lines 75 to 88),
-  so the figure is not directly comparable to the published one.
+  so the result is not directly comparable to the published one.
 - **MycoRouter under attack (Bricks 227 to 229).** Each expert's accuracy is a
   fixed number (`fractal_chem/mycorouter2_sparse_moe_b227.py`, lines 355 to
   362). The attacker labels its own answers (line 74), and the router

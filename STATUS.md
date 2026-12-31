@@ -28,6 +28,7 @@ pass their checks. **Updated:** 2026-12-31 UTC by Claude (AI).
 
 ## Log
 
+- 2026-12-31 UTC · Claude (AI) took review round 1's findings on the release build: the script now refuses to clear any folder it did not build (this checkout, its parents, git checkouts, folders without an earlier build), keeps every file inside the output folder, leaves links in code alone, and stops if a card has a link that does not resolve; `.gitignore` is kept in the release; the README's MycoNet-2 figure is removed, keeping the explanation (decision 0023).
 - 2026-12-31 UTC · Claude (AI) added the Hugging Face release build (`hf/`, `tools/build_hf_release.py`, its test and a CI job), after Jason asked to post Glion, MycoNet and Glion[MycoNet] untrained, as they stand, for others to train. Nothing is uploaded.
 - 2026-12-21 UTC · Claude (AI): the Next items name their task-board IDs (P11).
 - 2026-12-20 UTC · Claude (AI) pointed the benchmark note to Gemini's Honest Crucible in Glion, which measures the v1.1 parts with the regime hidden.

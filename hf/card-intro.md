@@ -7,7 +7,8 @@
 > This folder was built from
 > [{GITHUB} at {COMMIT}](https://github.com/{GITHUB}/tree/{COMMIT}) by the
 > repository's `tools/build_hf_release.py`. `HF_RELEASE.json` lists every file
-> with its SHA-256. The repository's own working files (its agent
-> instructions and status notes) are left out; everything else is as it is
-> there. Glion wrapped around MycoNet is shared as
+> with its SHA-256. Files used only to work on the repository (agent
+> instructions, status notes, CI and this release's own build files) are left
+> out. Its README follows this note, with links to left-out files pointed at
+> GitHub; everything else is as it is there. Glion wrapped around MycoNet is shared as
 > [Glion-MycoNet](https://huggingface.co/{OWNER}/Glion-MycoNet).

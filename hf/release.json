@@ -5,7 +5,6 @@
    "name": "MycoNet",
    "exclude": [
     ".github/",
-    ".gitignore",
     "AGENTS.md",
     "CLAUDE.md",
     "STATUS.md",
