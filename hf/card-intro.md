@@ -1,0 +1,13 @@
+> **About this release.** MycoNet is shared here as it stands, untrained, so
+> that anyone can run it, train it and change it in their own way. It is
+> Python code, standard library only, with no neural weights: a network's state
+> is built when it starts and changes as it runs. It is a research system, not
+> a finished product.
+>
+> This folder was built from
+> [{GITHUB} at {COMMIT}](https://github.com/{GITHUB}/tree/{COMMIT}) by the
+> repository's `tools/build_hf_release.py`. `HF_RELEASE.json` lists every file
+> with its SHA-256. The repository's own working files (its agent
+> instructions and status notes) are left out; everything else is as it is
+> there. Glion wrapped around MycoNet is shared as
+> [Glion-MycoNet](https://huggingface.co/{OWNER}/Glion-MycoNet).
