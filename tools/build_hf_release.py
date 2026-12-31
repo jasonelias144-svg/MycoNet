@@ -14,17 +14,23 @@ A release either takes every tracked file except those it excludes, or, with
 "only", the files under one folder, moved to the top, plus any "extra" files.
 Everything is read from the commit, not the working tree. Nothing is uploaded.
 
-The build stops, and writes nothing, if a card has a relative link that does
-not resolve inside its folder. It replaces an output folder only if that
+Every release is planned and checked before anything is written. The build
+stops, and writes nothing, if a card has a relative link that does not
+resolve inside its folder or to a file tracked at the commit, or if any
+output folder may not be replaced. It replaces an output folder only if that
 folder is empty or holds an earlier build (an HF_RELEASE.json and no .git);
 it never touches this repository's own folder or any folder above it.
 
-Run from the repository root:
+Run from the repository root (a relative --out is taken from the root):
 
     python3 -I tools/build_hf_release.py --out dist/hf --owner OWNER
 
 OWNER is the Hugging Face account the folders will go to. It is written into
 the cards' links; leave it as OWNER until that account is decided.
+
+To post a built folder, upload it with Hugging Face's own tool, for example
+`hf upload OWNER/<name> dist/hf/<name>`. The build will not write into a git
+clone, so it can't be pushed from a Hugging Face clone of the repository.
 """
 from __future__ import annotations
 
@@ -39,10 +45,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FENCE = re.compile(r"^\s*(```|~~~)")
+NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 CODE_SPAN = re.compile(r"(`+)(?:.+?)\1")
-INLINE = re.compile(r"(!?)(\[[^\]]*\])\(\s*(<[^>]*>|[^)\s]+)((?:\s+\"[^\"]*\")?\s*)\)")
-REFDEF = re.compile(r"^(\s*\[[^\]]+\]:\s*)(<[^>]*>|\S+)(.*)$")
+TITLE = r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?"
+INLINE = re.compile(r"(!?)(\[[^\]]*\])\(\s*(<[^>]*>|[^)\s]+)(" + TITLE + r"\s*)\)")
+REFDEF = re.compile(r"^( {0,3}\[(?!\^)[^\]]+\]:\s*)(<[^>]*>|\S+)(" + TITLE + r")\s*$")
+ANY_LINK = re.compile(r"\]\(\s*<?([^)\s>]+)>?")
 
 
 class BuildError(Exception):
@@ -86,7 +95,7 @@ def kept_target(path: str, kept: set) -> bool:
     return path in kept or any(k.startswith(path + "/") for k in kept)
 
 
-def relink(text: str, kept: set, github: str, commit: str, unresolved: list) -> str:
+def relink(text: str, kept: set, tracked: set, github: str, commit: str, unresolved: list) -> str:
     """Point relative links to left-out files at GitHub; skip code; note links that can't resolve."""
 
     def target_of(raw: str) -> tuple[str, str] | None:
@@ -107,6 +116,9 @@ def relink(text: str, kept: set, github: str, commit: str, unresolved: list) -> 
             return raw
         if kept_target(path, kept):
             return raw
+        if not kept_target(path, tracked):
+            unresolved.append(raw)
+            return raw
         kind = "raw" if image else "blob"
         return f"https://github.com/{github}/{kind}/{commit}/{path}{anchor}"
 
@@ -125,21 +137,44 @@ def relink(text: str, kept: set, github: str, commit: str, unresolved: list) -> 
             out = m.group(1) + fix(m.group(2), False) + m.group(3)
         return out
 
-    lines, in_fence = [], False
+    lines, fence = [], None
     for line in text.split("\n"):
-        if FENCE.match(line):
-            in_fence = not in_fence
+        m = FENCE.match(line)
+        if fence is None and m:
+            fence = m.group(1)
             lines.append(line)
-        elif in_fence:
+        elif fence is not None:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not line.strip()[len(m.group(1)):]:
+                fence = None
             lines.append(line)
         else:
             lines.append(outside_code(line))
     return "\n".join(lines)
 
 
-def build(rel: dict, github: str, out: Path, owner: str, commit: str) -> dict:
-    tracked = [p for p in git("ls-tree", "-r", "-z", "--name-only", commit).decode().split("\0") if p]
-    plan = {}  # destination -> source path in the commit
+def card_links(card: str) -> list:
+    """Relative link targets in a card, outside code."""
+    found, fence = [], None
+    for line in card.split("\n"):
+        m = FENCE.match(line)
+        if fence is None and m:
+            fence = m.group(1)
+            continue
+        if fence is not None:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                fence = None
+            continue
+        for t in ANY_LINK.findall(CODE_SPAN.sub("", line)):
+            if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", t) and not t.startswith(("#", "/")):
+                found.append(t)
+    return found
+
+
+def plan_release(rel: dict, github: str, owner: str, commit: str, tracked: list) -> tuple:
+    """Return (files, card): files maps each destination to its source in the commit."""
+    if not NAME.fullmatch(rel.get("name", "")):
+        raise BuildError(f"release name must be a Hugging Face repository name: {rel.get('name')!r}")
+    plan = {}
     if "only" in rel:
         pre = rel["only"]
         if not pre.endswith("/"):
@@ -149,20 +184,31 @@ def build(rel: dict, github: str, out: Path, owner: str, commit: str) -> dict:
     else:
         plan.update({p: p for p in tracked if not excluded(p, rel.get("exclude", []))})
     plan.pop("README.md", None)
-    for dest in plan:
+    known = set(tracked)
+    for dest, src in plan.items():
         safe_dest(dest)
+        if src not in known:
+            raise BuildError(f"{rel['name']}: {src!r} is not tracked at {commit[:7]}")
     subs = {"{OWNER}": owner, "{COMMIT}": commit, "{GITHUB}": github}
     front = show(commit, rel["front_matter"]).decode().strip()
     intro = show(commit, rel["intro"]).decode().strip()
     for k, v in subs.items():
         intro = intro.replace(k, v)
     unresolved: list = []
-    body = relink(intro, set(plan), github, commit, unresolved)
+    body = relink(intro, set(plan), known, github, commit, unresolved)
     if rel.get("readme"):
-        body += "\n\n" + relink(show(commit, rel["readme"]).decode(), set(plan), github, commit, unresolved)
+        body += "\n\n" + relink(show(commit, rel["readme"]).decode(), set(plan), known, github, commit, unresolved)
+    card = f"---\n{front}\n---\n\n{body.rstrip()}\n"
+    for t in card_links(card):
+        path = posixpath.normpath(t.partition("#")[0])
+        if path.startswith("..") or not kept_target(path, set(plan)):
+            unresolved.append(t)
     if unresolved:
         raise BuildError(f"{rel['name']}: links that do not resolve: {sorted(set(unresolved))}")
-    card = f"---\n{front}\n---\n\n{body.rstrip()}\n"
+    return plan, card
+
+
+def write_release(name: str, plan: dict, card: str, github: str, out: Path, commit: str) -> dict:
     check_out(out)
     if out.exists():
         shutil.rmtree(out)
@@ -179,7 +225,7 @@ def build(rel: dict, github: str, out: Path, owner: str, commit: str) -> dict:
     for p in sorted(list(plan) + ["README.md"]):
         b = (out / p).read_bytes()
         entries.append({"path": p, "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()})
-    manifest = {"name": rel["name"], "source": f"https://github.com/{github}", "commit": commit,
+    manifest = {"name": name, "source": f"https://github.com/{github}", "commit": commit,
                 "licence": "CC0-1.0", "files": entries}
     (out / "HF_RELEASE.json").write_bytes((json.dumps(manifest, indent=1) + "\n").encode("utf-8"))
     return manifest
@@ -191,17 +237,23 @@ def main() -> int:
     ap.add_argument("--owner", default="OWNER")
     ap.add_argument("--commit", default="HEAD")
     a = ap.parse_args()
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", a.owner):
+    if not NAME.fullmatch(a.owner):
         print("--owner must be a Hugging Face account name", file=sys.stderr)
         return 2
     commit = git("rev-parse", a.commit).decode().strip()
     config = json.loads(show(commit, "hf/release.json"))
+    tracked = [p for p in git("ls-tree", "-r", "-z", "--name-only", commit).decode().split("\0") if p]
+    base = Path(a.out) if Path(a.out).is_absolute() else ROOT / a.out
     try:
+        planned = []
         for rel in config["releases"]:
-            out = Path(a.out) / rel["name"]
-            out = out if out.is_absolute() else ROOT / out
-            m = build(rel, config["github"], out.resolve(), a.owner, commit)
-            print(f"built {out.resolve()} from {commit[:7]}: {len(m['files'])} files")
+            plan, card = plan_release(rel, config["github"], a.owner, commit, tracked)
+            out = (base / rel["name"]).resolve()
+            check_out(out)
+            planned.append((rel["name"], plan, card, out))
+        for name, plan, card, out in planned:
+            m = write_release(name, plan, card, config["github"], out, commit)
+            print(f"built {out} from {commit[:7]}: {len(m['files'])} files")
     except BuildError as e:
         print(f"build_hf_release: {e}", file=sys.stderr)
         return 1
