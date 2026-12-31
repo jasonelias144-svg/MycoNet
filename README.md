@@ -63,7 +63,7 @@ python3 tools/run_in_glion.py --glion /tmp/glion
 
 The script copies Glion to a temporary directory, lays these files over it, and
 runs their 19 test modules and 20 verifiers there. On 2026-12-20 every one
-passed (43 tests in about 100 s; the verifiers in about 2 minutes).
+passed (43 tests in all).
 
 Glion keeps its own copies: its release checks use them. Making the family
 independent of Glion would mean moving Glion's shared core (the Order-1
@@ -85,13 +85,18 @@ are set by how the tests were written:
   - **Now measured honestly.** Gemini's
     [Honest Crucible](https://github.com/jasonelias144-svg/Glion/tree/main/benchmarks/honest-crucible)
     (2026-12-20) re-implements the v1.1 controller with the regime hidden and
-    scores it against the Bayes-optimal ceiling: 98.89% of it on 1,000 held-out
-    episodes, beside 98.61% for a one-parameter moving average that the
-    benchmark also runs. The Spitzenkörper filter clearly matters, and the conductances a
-    little; the shuttle, priming and ultrastable parts add almost nothing on that
-    symmetric task. In that re-implementation the shuttle's sector swap is a
-    no-op. The [review](https://github.com/jasonelias144-svg/Glion/blob/main/benchmarks/honest-crucible/REVIEW.md)
-    gives the figures, intervals and limits. It tests the re-implementation, not
+    scores it against the Bayes-optimal ceiling on 1,000 held-out episodes. The
+    controller comes close to that ceiling, and so does a one-parameter moving
+    average that the benchmark also runs; the benchmark has no paired test of
+    the difference between the two. The Spitzenkörper filter clearly matters,
+    and the conductances a little; the shuttle, priming and ultrastable parts
+    add almost nothing on that symmetric task. In that re-implementation the
+    shuttle's sector swap is a no-op. Gemini's
+    [report](https://github.com/jasonelias144-svg/Glion/blob/main/benchmarks/honest-crucible/report.md)
+    gives each score with its interval (section 4.1) and the paired comparisons
+    it ran (section 4.2); the
+    [review](https://github.com/jasonelias144-svg/Glion/blob/main/benchmarks/honest-crucible/REVIEW.md)
+    checks them and gives the limits. Both concern the re-implementation, not
     this repository's files.
 - **MycoNet-2's transport efficiency, said to match the paper.** The baseline
   is a six-nearest-neighbour graph with the same material, not a Delaunay
