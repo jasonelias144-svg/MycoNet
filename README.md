@@ -86,16 +86,17 @@ are set by how the tests were written:
     [Honest Crucible](https://github.com/jasonelias144-svg/Glion/tree/main/benchmarks/honest-crucible)
     (2026-12-20) re-implements the v1.1 controller with the regime hidden and
     scores it against the Bayes-optimal ceiling: 98.89% of it on 1,000 held-out
-    episodes. The Spitzenkörper filter clearly matters, and the conductances a
+    episodes, beside 98.61% for a one-parameter moving average that the
+    benchmark also runs. The Spitzenkörper filter clearly matters, and the conductances a
     little; the shuttle, priming and ultrastable parts add almost nothing on that
     symmetric task. In that re-implementation the shuttle's sector swap is a
     no-op. The [review](https://github.com/jasonelias144-svg/Glion/blob/main/benchmarks/honest-crucible/REVIEW.md)
     gives the figures, intervals and limits. It tests the re-implementation, not
     this repository's files.
-- **MycoNet-2's 4.33x transport efficiency "matching the paper".** The baseline
+- **MycoNet-2's transport efficiency, said to match the paper.** The baseline
   is a six-nearest-neighbour graph with the same material, not a Delaunay
   triangulation (`sim_env/myconet2_fricker_benchmark_b218.py`, lines 75 to 88),
-  so the figure is not directly comparable to the published one.
+  so the result is not directly comparable to the published one.
 - **MycoRouter under attack (Bricks 227 to 229).** Each expert's accuracy is a
   fixed number (`fractal_chem/mycorouter2_sparse_moe_b227.py`, lines 355 to
   362). The attacker labels its own answers (line 74), and the router
