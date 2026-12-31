@@ -10,7 +10,7 @@
 > with its SHA-256. Files used only to work on the repository (agent
 > instructions, status notes, CI and this release's own build files) are left
 > out. Its README follows this note, with links to left-out files pointed at
-> GitHub; everything else is as it is there. MycoNet inside Glion's shell, the
-> simplest demonstration of how the project's models compose (a composition,
-> not yet a new architecture), is shared as
+> GitHub; everything else is as it is there. MycoNet inside Glion's shell, a
+> one-way composite architecture and the simplest demonstration of how the
+> project's models compose, is shared as
 > [Glion-MycoNet](https://huggingface.co/{OWNER}/Glion-MycoNet).
