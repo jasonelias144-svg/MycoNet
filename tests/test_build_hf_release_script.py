@@ -7,6 +7,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -52,8 +53,12 @@ class OutputGuard(unittest.TestCase):
             with self.assertRaises(mod.BuildError):
                 mod.check_out(t / "clone")
             (t / "earlier").mkdir()
-            (t / "earlier" / "HF_RELEASE.json").write_text("{}")
+            (t / "earlier" / "a.py").write_text("x")
+            (t / "earlier" / "HF_RELEASE.json").write_text(json.dumps({"files": [{"path": "a.py"}]}))
             mod.check_out(t / "earlier")
+            (t / "earlier" / "trained.db").write_text("someone's own work")
+            with self.assertRaises(mod.BuildError):
+                mod.check_out(t / "earlier")
 
     def test_unsafe_destinations_refused(self) -> None:
         mod = load_script()
@@ -61,6 +66,15 @@ class OutputGuard(unittest.TestCase):
             with self.assertRaises(mod.BuildError):
                 mod.safe_dest(bad)
         self.assertEqual(mod.safe_dest("a/b.py"), "a/b.py")
+
+    def test_clashing_destinations_refused(self) -> None:
+        mod = load_script()
+        with self.assertRaises(mod.BuildError):
+            mod.plan_release({"name": "X", "only": "a/", "extra": {"HF_RELEASE.json": "a/x"}}, "o/r", "OWNER", "c0ffee", ["a/x"])
+        with self.assertRaises(mod.BuildError):
+            mod.plan_release({"name": "X", "only": "a/", "extra": {"b": "a/x"}}, "o/r", "OWNER", "c0ffee", ["a/b/c", "a/x"])
+        with self.assertRaises(mod.BuildError):
+            mod.plan_release({"name": "../X", "only": "a/"}, "o/r", "OWNER", "c0ffee", ["a/x"])
 
     @unittest.skipUnless(in_git_checkout() and hasattr(os, "symlink"), "needs a git checkout and symlinks")
     def test_whole_run_refuses_a_link_to_the_checkout(self) -> None:
@@ -70,7 +84,8 @@ class OutputGuard(unittest.TestCase):
             subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(clone)], check=True)
             head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], check=True,
                                   capture_output=True, text=True).stdout.strip()
-            subprocess.run(["git", "-C", str(clone), "checkout", "-q", head], check=True)
+            subprocess.run(["git", "-C", str(clone), "-c", "advice.detachedHead=false", "checkout", "-q", head], check=True)
+            shutil.copyfile(SCRIPT, clone / "tools" / "build_hf_release.py")  # test the script as it is now
             name = json.loads((clone / "hf" / "release.json").read_text())["releases"][0]["name"]
             out = Path(tmp) / "out"
             out.mkdir()
@@ -112,6 +127,24 @@ class Relink(unittest.TestCase):
         lines = out.split("\n")
         self.assertEqual(lines[0], "[s]: https://github.com/o/r/blob/c0ffee/STATUS.md \"Status\"")
         self.assertEqual(lines[1:], ["[^1]: See the paper.", "[Note]: this matters"])
+
+    def test_code_span_as_link_text_is_a_link(self) -> None:
+        out, bad = self.relink("See [`STATUS.md`](STATUS.md).")
+        self.assertEqual(out, "See [`STATUS.md`](https://github.com/o/r/blob/c0ffee/STATUS.md).")
+        self.assertEqual(bad, [])
+
+    def test_inline_triple_backticks_are_not_a_fence(self) -> None:
+        out, _ = self.relink("```x``` is inline code\n[s](STATUS.md)")
+        self.assertTrue(out.endswith("[s](https://github.com/o/r/blob/c0ffee/STATUS.md)"))
+
+    def test_block_quote_definition(self) -> None:
+        out, _ = self.relink("> [s]: STATUS.md")
+        self.assertEqual(out, "> [s]: https://github.com/o/r/blob/c0ffee/STATUS.md")
+
+    def test_card_links_include_html(self) -> None:
+        mod = load_script()
+        links = mod.card_links('<a href="STATUS.md">s</a> <img src="docs/x.png"> `<a href="no.md">`')
+        self.assertEqual(links, ["STATUS.md", "docs/x.png"])
 
     def test_unresolvable_links_reported(self) -> None:
         _, bad = self.relink("[up](../x.md) [gone](missing.md)")

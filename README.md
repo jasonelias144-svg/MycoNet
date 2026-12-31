@@ -86,7 +86,8 @@ are set by how the tests were written:
     [Honest Crucible](https://github.com/jasonelias144-svg/Glion/tree/main/benchmarks/honest-crucible)
     (2026-12-20) re-implements the v1.1 controller with the regime hidden and
     scores it against the Bayes-optimal ceiling: 98.89% of it on 1,000 held-out
-    episodes. The Spitzenkörper filter clearly matters, and the conductances a
+    episodes, beside 98.61% for a one-parameter moving average that the
+    benchmark also runs. The Spitzenkörper filter clearly matters, and the conductances a
     little; the shuttle, priming and ultrastable parts add almost nothing on that
     symmetric task. In that re-implementation the shuttle's sector swap is a
     no-op. The [review](https://github.com/jasonelias144-svg/Glion/blob/main/benchmarks/honest-crucible/REVIEW.md)

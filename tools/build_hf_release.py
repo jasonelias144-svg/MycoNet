@@ -15,11 +15,13 @@ A release either takes every tracked file except those it excludes, or, with
 Everything is read from the commit, not the working tree. Nothing is uploaded.
 
 Every release is planned and checked before anything is written. The build
-stops, and writes nothing, if a card has a relative link that does not
+stops, and writes nothing, if a card has a relative link (a Markdown inline
+link, a one-line link definition, or an HTML src or href) that does not
 resolve inside its folder or to a file tracked at the commit, or if any
 output folder may not be replaced. It replaces an output folder only if that
-folder is empty or holds an earlier build (an HF_RELEASE.json and no .git);
-it never touches this repository's own folder or any folder above it.
+folder is empty or holds an earlier build and nothing else (an HF_RELEASE.json
+listing every file in it, and no .git); it never touches this repository's
+own folder or any folder above it.
 
 Run from the repository root (a relative --out is taken from the root):
 
@@ -29,8 +31,8 @@ OWNER is the Hugging Face account the folders will go to. It is written into
 the cards' links; leave it as OWNER until that account is decided.
 
 To post a built folder, upload it with Hugging Face's own tool, for example
-`hf upload OWNER/<name> dist/hf/<name>`. The build will not write into a git
-clone, so it can't be pushed from a Hugging Face clone of the repository.
+`hf upload OWNER/<name> dist/hf/<name>`. The build won't replace a git clone,
+so a release folder can't be built straight into a Hugging Face clone.
 """
 from __future__ import annotations
 
@@ -46,12 +48,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
-FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 CODE_SPAN = re.compile(r"(`+)(?:.+?)\1")
 TITLE = r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?"
 INLINE = re.compile(r"(!?)(\[[^\]]*\])\(\s*(<[^>]*>|[^)\s]+)(" + TITLE + r"\s*)\)")
-REFDEF = re.compile(r"^( {0,3}\[(?!\^)[^\]]+\]:\s*)(<[^>]*>|\S+)(" + TITLE + r")\s*$")
+REFDEF = re.compile(r"^( {0,3}(?:>\s?)*\s{0,3}\[(?!\^)[^\]]+\]:\s*)(<[^>]*>|\S+)(" + TITLE + r")\s*$")
 ANY_LINK = re.compile(r"\]\(\s*<?([^)\s>]+)>?")
+HTML_LINK = re.compile(r"""\b(?:src|href)\s*=\s*["']([^"']+)["']""", re.I)
 
 
 class BuildError(Exception):
@@ -80,8 +83,19 @@ def check_out(out: Path) -> None:
             raise BuildError(f"refusing to replace {out}: it is not a folder")
         if (out / ".git").exists():
             raise BuildError(f"refusing to replace {out}: it is a git checkout")
-        if any(out.iterdir()) and not (out / "HF_RELEASE.json").is_file():
+        if not any(out.iterdir()):
+            return
+        manifest = out / "HF_RELEASE.json"
+        if not manifest.is_file():
             raise BuildError(f"refusing to replace {out}: it is not empty and holds no earlier build")
+        try:
+            listed = {e["path"] for e in json.loads(manifest.read_text(encoding="utf-8"))["files"]}
+        except (ValueError, KeyError, TypeError):
+            raise BuildError(f"refusing to replace {out}: its HF_RELEASE.json can't be read")
+        for f in out.rglob("*"):
+            rel = f.relative_to(out).as_posix()
+            if f.is_file() and rel != "HF_RELEASE.json" and rel not in listed and not rel.startswith(".cache/"):
+                raise BuildError(f"refusing to replace {out}: it holds {rel}, which the earlier build did not write")
 
 
 def safe_dest(dest: str) -> str:
@@ -93,6 +107,31 @@ def safe_dest(dest: str) -> str:
 
 def kept_target(path: str, kept: set) -> bool:
     return path in kept or any(k.startswith(path + "/") for k in kept)
+
+
+def code_lines(text: str):
+    """Yield (line, in_code) for each line; fenced code counts as code."""
+    fence = None
+    for line in text.split("\n"):
+        m = FENCE.match(line)
+        if fence is None:
+            if m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
+                fence = m.group(1)
+                yield line, True
+            else:
+                yield line, False
+        else:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not m.group(2).strip():
+                fence = None
+            yield line, True
+
+
+def spans(line: str) -> list:
+    return [(m.start(), m.end()) for m in CODE_SPAN.finditer(line)]
+
+
+def in_spans(pos: int, ranges: list) -> bool:
+    return any(a <= pos < b for a, b in ranges)
 
 
 def relink(text: str, kept: set, tracked: set, github: str, commit: str, unresolved: list) -> str:
@@ -123,48 +162,35 @@ def relink(text: str, kept: set, tracked: set, github: str, commit: str, unresol
         return f"https://github.com/{github}/{kind}/{commit}/{path}{anchor}"
 
     def outside_code(line: str) -> str:
-        pieces, last = [], 0
-        for m in CODE_SPAN.finditer(line):
-            pieces.append(INLINE.sub(lambda x: f"{x.group(1)}{x.group(2)}({fix(x.group(3), x.group(1) == '!')}{x.group(4)})",
-                                     line[last:m.start()]))
-            pieces.append(m.group(0))
-            last = m.end()
-        pieces.append(INLINE.sub(lambda x: f"{x.group(1)}{x.group(2)}({fix(x.group(3), x.group(1) == '!')}{x.group(4)})",
-                                 line[last:]))
-        out = "".join(pieces)
+        ranges = spans(line)
+
+        def one(x: re.Match) -> str:
+            if in_spans(x.start(), ranges):
+                return x.group(0)
+            return f"{x.group(1)}{x.group(2)}({fix(x.group(3), x.group(1) == '!')}{x.group(4)})"
+
+        out = INLINE.sub(one, line)
         m = REFDEF.match(out)
-        if m:
+        if m and not ranges:
             out = m.group(1) + fix(m.group(2), False) + m.group(3)
         return out
 
-    lines, fence = [], None
-    for line in text.split("\n"):
-        m = FENCE.match(line)
-        if fence is None and m:
-            fence = m.group(1)
-            lines.append(line)
-        elif fence is not None:
-            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not line.strip()[len(m.group(1)):]:
-                fence = None
-            lines.append(line)
-        else:
-            lines.append(outside_code(line))
-    return "\n".join(lines)
+    return "\n".join(line if code else outside_code(line) for line, code in code_lines(text))
 
 
 def card_links(card: str) -> list:
     """Relative link targets in a card, outside code."""
-    found, fence = [], None
-    for line in card.split("\n"):
-        m = FENCE.match(line)
-        if fence is None and m:
-            fence = m.group(1)
+    found = []
+    for line, code in code_lines(card):
+        if code:
             continue
-        if fence is not None:
-            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
-                fence = None
-            continue
-        for t in ANY_LINK.findall(CODE_SPAN.sub("", line)):
+        ranges = spans(line)
+        targets = [m.group(1) for m in ANY_LINK.finditer(line) if not in_spans(m.start(), ranges)]
+        targets += [m.group(1) for m in HTML_LINK.finditer(line) if not in_spans(m.start(), ranges)]
+        d = REFDEF.match(line)
+        if d and not ranges:
+            targets.append(d.group(2).strip("<>"))
+        for t in targets:
             if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", t) and not t.startswith(("#", "/")):
                 found.append(t)
     return found
@@ -187,6 +213,10 @@ def plan_release(rel: dict, github: str, owner: str, commit: str, tracked: list)
     known = set(tracked)
     for dest, src in plan.items():
         safe_dest(dest)
+        if dest == "HF_RELEASE.json":
+            raise BuildError(f"{rel['name']}: HF_RELEASE.json is written by the build")
+        if any(other.startswith(dest + "/") for other in plan):
+            raise BuildError(f"{rel['name']}: {dest!r} is both a file and a folder")
         if src not in known:
             raise BuildError(f"{rel['name']}: {src!r} is not tracked at {commit[:7]}")
     subs = {"{OWNER}": owner, "{COMMIT}": commit, "{GITHUB}": github}
@@ -246,6 +276,9 @@ def main() -> int:
     base = Path(a.out) if Path(a.out).is_absolute() else ROOT / a.out
     try:
         planned = []
+        names = [rel.get("name") for rel in config["releases"]]
+        if len(set(names)) != len(names):
+            raise BuildError(f"release names repeat: {names}")
         for rel in config["releases"]:
             plan, card = plan_release(rel, config["github"], a.owner, commit, tracked)
             out = (base / rel["name"]).resolve()
