@@ -13,11 +13,11 @@ pass their checks. **Updated:** 2026-12-31 UTC by Claude (AI).
   and 20 verifiers pass.
 - `hf/` and `tools/build_hf_release.py`: the Hugging Face release folder,
   untrained and as it stands, at Jason's word (2026-12-31). Built in CI;
-  nothing is uploaded until he gives the go and names the account. A package
-  built from `655f272` is staged on the Drive (OP-Hugging-Face/Ready/MycoNet),
-  staying there at his word ("Let's leave them in the drive for now"); this
-  card's pointer supersedes it, and it is rebuilt from the merge commit under
-  the handbook's P6 rules before any post.
+  nothing is uploaded until he gives the go and names the account. Packages
+  stay on the Drive (OP-Hugging-Face/Ready/) at his word ("Let's leave them in
+  the drive for now"). The one there, built from `655f272`, is superseded; once
+  this card's figures change is merged, the package is rebuilt from the merge
+  commit under the handbook's P6 rules and staged in its place.
 
 ## Next
 
@@ -32,6 +32,7 @@ pass their checks. **Updated:** 2026-12-31 UTC by Claude (AI).
 
 ## Log
 
+- 2026-12-31 UTC · Claude (AI) took the two Honest Crucible percentages off the README, which the Hugging Face card includes. The handbook's P6 rule 6 (merged after review round 3 added the moving-average figure) keeps results off cards unless they are verified and listed in the handbook's STATUS, and these are not; the benchmark also has no paired test of MycoNet's controller against the moving average, so setting the two figures side by side implied a comparison nobody tested. The README now says both come close to the Bayes-optimal ceiling and that the difference between them is untested; the figures and intervals stay in Glion's review. Found while rebuilding the package from `cb56b90`: its tests and `verify_myconet_all.py` pass inside the built folder (Python 3.11 and 3.13), and a privacy scan with a positive control found no personal data or keys.
 - 2026-12-31 UTC · Claude (AI) reworded the card's pointer to Glion-MycoNet: MycoNet's base network inside Glion's shell, a one-way composite architecture (the wording the founder approved) and the simplest demonstration of how the project's models compose, as Glion's card for it says (Glion #11, after an independent check). The pointer also says that the README's "MycoNet inside Glion" files are Glion's copies of MycoNet's modules, its base network among them, and the experiments Glion built on them, and that the Glion-MycoNet folder is not among them.
 - 2026-12-31 UTC · Claude (AI) took review round 4's notes (both reviewers approved): the shared script also refuses destinations under README.md or HF_RELEASE.json, reads unquoted HTML src and href, replaces an earlier build only if its files are unchanged (by SHA-256), and refuses release names that repeat ignoring case; its docstring names the link forms it checks; the test clone no longer prints git's detached-head note. A short check of that commit approved, with notes, also taken: reserved names are compared ignoring case, HTML links are read only inside tags, and the docstring says files under .cache/ need not be listed and are cleared with the rest. A second short check approved that commit's code; its notes are taken too: Markdown autolinks are not read as HTML tags, an attribute inside a code span is skipped, and the tests cover two link attributes in one tag.
 - 2026-12-31 UTC · Claude (AI) took review round 3's notes: the shared script refuses clashing destinations, repeated release names and a folder holding files its earlier build didn't write; one fence rule for rewriting and checking; links whose text is code are links; HTML src and href are checked; the README's Honest Crucible figure now stands beside the benchmark's one-parameter moving average (98.61%, same seeds, Glion's `benchmarks/honest-crucible/results.json`).
