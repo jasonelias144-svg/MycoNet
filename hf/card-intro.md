@@ -14,4 +14,6 @@
 > Glion's shell, a one-way composite architecture and the simplest
 > demonstration of how the project's models compose, is shared as
 > [Glion-MycoNet](https://huggingface.co/{OWNER}/Glion-MycoNet). The README's
-> "MycoNet inside Glion" engines, below, are other systems, not that folder.
+> "MycoNet inside Glion" files, below, are Glion's copies of MycoNet's modules
+> (its base network among them) and the experiments Glion built on them; that
+> folder is not among them.
