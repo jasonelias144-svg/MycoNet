@@ -1,14 +1,21 @@
 {
- "name": "MycoNet",
  "github": "jasonelias144-svg/MycoNet",
- "exclude": [
-  ".github/",
-  ".gitignore",
-  "AGENTS.md",
-  "CLAUDE.md",
-  "STATUS.md",
-  "hf/",
-  "tools/build_hf_release.py",
-  "tests/test_build_hf_release.py"
+ "releases": [
+  {
+   "name": "MycoNet",
+   "exclude": [
+    ".github/",
+    ".gitignore",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "STATUS.md",
+    "hf/",
+    "tools/build_hf_release.py",
+    "tests/test_build_hf_release.py"
+   ],
+   "front_matter": "hf/card-front-matter.yml",
+   "intro": "hf/card-intro.md",
+   "readme": "README.md"
+  }
  ]
 }
