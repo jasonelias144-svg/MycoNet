@@ -4,6 +4,7 @@ The same file is in MycoNet and Glion, beside the same script.
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -54,11 +55,21 @@ class OutputGuard(unittest.TestCase):
                 mod.check_out(t / "clone")
             (t / "earlier").mkdir()
             (t / "earlier" / "a.py").write_text("x")
-            (t / "earlier" / "HF_RELEASE.json").write_text(json.dumps({"files": [{"path": "a.py"}]}))
+            x = hashlib.sha256(b"x").hexdigest()
+            (t / "earlier" / "HF_RELEASE.json").write_text(json.dumps({"files": [{"path": "a.py", "sha256": x}]}))
             mod.check_out(t / "earlier")
-            (t / "earlier" / "trained.db").write_text("someone's own work")
-            with self.assertRaises(mod.BuildError):
+            (t / "earlier" / "a.py").write_text("x, edited by hand")
+            with self.assertRaisesRegex(mod.BuildError, "has changed"):
                 mod.check_out(t / "earlier")
+            (t / "earlier" / "a.py").write_text("x")
+            (t / "earlier" / "trained.db").write_text("someone's own work")
+            with self.assertRaisesRegex(mod.BuildError, "did not write"):
+                mod.check_out(t / "earlier")
+            (t / "old").mkdir()
+            (t / "old" / "a.py").write_text("x")
+            (t / "old" / "HF_RELEASE.json").write_text(json.dumps({"files": [{"path": "a.py"}]}))
+            with self.assertRaisesRegex(mod.BuildError, "can't be read"):
+                mod.check_out(t / "old")
 
     def test_unsafe_destinations_refused(self) -> None:
         mod = load_script()
@@ -73,18 +84,29 @@ class OutputGuard(unittest.TestCase):
             mod.plan_release({"name": "X", "only": "a/", "extra": {"HF_RELEASE.json": "a/x"}}, "o/r", "OWNER", "c0ffee", ["a/x"])
         with self.assertRaises(mod.BuildError):
             mod.plan_release({"name": "X", "only": "a/", "extra": {"b": "a/x"}}, "o/r", "OWNER", "c0ffee", ["a/b/c", "a/x"])
+        for reserved in ("README.md/x", "HF_RELEASE.json/x"):
+            with self.assertRaisesRegex(mod.BuildError, "clashes"):
+                mod.plan_release({"name": "X", "only": "a/", "extra": {reserved: "a/x"}}, "o/r", "OWNER", "c0ffee", ["a/x"])
         with self.assertRaises(mod.BuildError):
             mod.plan_release({"name": "../X", "only": "a/"}, "o/r", "OWNER", "c0ffee", ["a/x"])
+
+    def test_release_names_repeat_ignoring_case(self) -> None:
+        mod = load_script()
+        mod.check_names(["Glion", "Glion-MycoNet"])
+        with self.assertRaises(mod.BuildError):
+            mod.check_names(["Glion", "glion"])
 
     @unittest.skipUnless(in_git_checkout() and hasattr(os, "symlink"), "needs a git checkout and symlinks")
     def test_whole_run_refuses_a_link_to_the_checkout(self) -> None:
         # Run from a throwaway clone, so that a broken guard could only harm the clone.
         with tempfile.TemporaryDirectory() as tmp:
             clone = Path(tmp) / "clone"
-            subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(clone)], check=True)
+            subprocess.run(["git", "-c", "advice.detachedHead=false", "clone", "-q", "--no-hardlinks", str(ROOT), str(clone)],
+                           check=True)
             head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], check=True,
                                   capture_output=True, text=True).stdout.strip()
-            subprocess.run(["git", "-C", str(clone), "-c", "advice.detachedHead=false", "checkout", "-q", head], check=True)
+            subprocess.run(["git", "-C", str(clone), "-c", "advice.detachedHead=false", "checkout", "-q", head],
+                           check=True)
             shutil.copyfile(SCRIPT, clone / "tools" / "build_hf_release.py")  # test the script as it is now
             name = json.loads((clone / "hf" / "release.json").read_text())["releases"][0]["name"]
             out = Path(tmp) / "out"
@@ -143,8 +165,8 @@ class Relink(unittest.TestCase):
 
     def test_card_links_include_html(self) -> None:
         mod = load_script()
-        links = mod.card_links('<a href="STATUS.md">s</a> <img src="docs/x.png"> `<a href="no.md">`')
-        self.assertEqual(links, ["STATUS.md", "docs/x.png"])
+        links = mod.card_links('<a href="STATUS.md">s</a> <img src=\'docs/x.png\'> <a href=up.md>u</a> `<a href="no.md">`')
+        self.assertEqual(links, ["STATUS.md", "docs/x.png", "up.md"])
 
     def test_unresolvable_links_reported(self) -> None:
         _, bad = self.relink("[up](../x.md) [gone](missing.md)")

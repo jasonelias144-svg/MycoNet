@@ -15,13 +15,15 @@ A release either takes every tracked file except those it excludes, or, with
 Everything is read from the commit, not the working tree. Nothing is uploaded.
 
 Every release is planned and checked before anything is written. The build
-stops, and writes nothing, if a card has a relative link (a Markdown inline
-link, a one-line link definition, or an HTML src or href) that does not
-resolve inside its folder or to a file tracked at the commit, or if any
-output folder may not be replaced. It replaces an output folder only if that
-folder is empty or holds an earlier build and nothing else (an HF_RELEASE.json
-listing every file in it, and no .git); it never touches this repository's
-own folder or any folder above it.
+stops, and writes nothing, if any output folder may not be replaced, or if a
+card has a relative link that does not resolve inside its folder or to a file
+tracked at the commit. The links it checks are Markdown inline links written
+on one line, link definitions on a line of their own, and HTML src and href
+attributes, quoted or not; other forms (srcset, a link split across lines, a
+definition inside a list item) are not checked. It replaces an output folder
+only if that folder is empty or holds an unchanged earlier build (no .git, and
+an HF_RELEASE.json that lists every other file in it with its SHA-256); it
+never touches this repository's own folder or any folder above it.
 
 Run from the repository root (a relative --out is taken from the root):
 
@@ -54,7 +56,7 @@ TITLE = r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?"
 INLINE = re.compile(r"(!?)(\[[^\]]*\])\(\s*(<[^>]*>|[^)\s]+)(" + TITLE + r"\s*)\)")
 REFDEF = re.compile(r"^( {0,3}(?:>\s?)*\s{0,3}\[(?!\^)[^\]]+\]:\s*)(<[^>]*>|\S+)(" + TITLE + r")\s*$")
 ANY_LINK = re.compile(r"\]\(\s*<?([^)\s>]+)>?")
-HTML_LINK = re.compile(r"""\b(?:src|href)\s*=\s*["']([^"']+)["']""", re.I)
+HTML_LINK = re.compile(r"""\b(?:src|href)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>"'`=<]+))""", re.I)
 
 
 class BuildError(Exception):
@@ -89,13 +91,17 @@ def check_out(out: Path) -> None:
         if not manifest.is_file():
             raise BuildError(f"refusing to replace {out}: it is not empty and holds no earlier build")
         try:
-            listed = {e["path"] for e in json.loads(manifest.read_text(encoding="utf-8"))["files"]}
+            listed = {e["path"]: e["sha256"] for e in json.loads(manifest.read_text(encoding="utf-8"))["files"]}
         except (ValueError, KeyError, TypeError):
             raise BuildError(f"refusing to replace {out}: its HF_RELEASE.json can't be read")
         for f in out.rglob("*"):
             rel = f.relative_to(out).as_posix()
-            if f.is_file() and rel != "HF_RELEASE.json" and rel not in listed and not rel.startswith(".cache/"):
+            if not f.is_file() or rel == "HF_RELEASE.json" or rel.startswith(".cache/"):
+                continue
+            if rel not in listed:
                 raise BuildError(f"refusing to replace {out}: it holds {rel}, which the earlier build did not write")
+            if hashlib.sha256(f.read_bytes()).hexdigest() != listed[rel]:
+                raise BuildError(f"refusing to replace {out}: {rel} has changed since the earlier build")
 
 
 def safe_dest(dest: str) -> str:
@@ -186,7 +192,8 @@ def card_links(card: str) -> list:
             continue
         ranges = spans(line)
         targets = [m.group(1) for m in ANY_LINK.finditer(line) if not in_spans(m.start(), ranges)]
-        targets += [m.group(1) for m in HTML_LINK.finditer(line) if not in_spans(m.start(), ranges)]
+        targets += [next(g for g in m.groups() if g) for m in HTML_LINK.finditer(line)
+                    if not in_spans(m.start(), ranges)]
         d = REFDEF.match(line)
         if d and not ranges:
             targets.append(d.group(2).strip("<>"))
@@ -213,8 +220,8 @@ def plan_release(rel: dict, github: str, owner: str, commit: str, tracked: list)
     known = set(tracked)
     for dest, src in plan.items():
         safe_dest(dest)
-        if dest == "HF_RELEASE.json":
-            raise BuildError(f"{rel['name']}: HF_RELEASE.json is written by the build")
+        if dest.split("/")[0] in ("README.md", "HF_RELEASE.json"):
+            raise BuildError(f"{rel['name']}: {dest!r} clashes with a file the build writes")
         if any(other.startswith(dest + "/") for other in plan):
             raise BuildError(f"{rel['name']}: {dest!r} is both a file and a folder")
         if src not in known:
@@ -261,6 +268,13 @@ def write_release(name: str, plan: dict, card: str, github: str, out: Path, comm
     return manifest
 
 
+def check_names(names: list) -> None:
+    """Refuse repeated release names, ignoring case (some file systems do)."""
+    folded = [str(n).lower() for n in names]
+    if len(set(folded)) != len(folded):
+        raise BuildError(f"release names repeat (ignoring case): {names}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default="dist/hf")
@@ -276,9 +290,7 @@ def main() -> int:
     base = Path(a.out) if Path(a.out).is_absolute() else ROOT / a.out
     try:
         planned = []
-        names = [rel.get("name") for rel in config["releases"]]
-        if len(set(names)) != len(names):
-            raise BuildError(f"release names repeat: {names}")
+        check_names([rel.get("name") for rel in config["releases"]])
         for rel in config["releases"]:
             plan, card = plan_release(rel, config["github"], a.owner, commit, tracked)
             out = (base / rel["name"]).resolve()
