@@ -13,7 +13,11 @@ pass their checks. **Updated:** 2026-12-31 UTC by Claude (AI).
   and 20 verifiers pass.
 - `hf/` and `tools/build_hf_release.py`: the Hugging Face release folder,
   untrained and as it stands, at Jason's word (2026-12-31). Built in CI;
-  nothing is uploaded until he gives the go and names the account.
+  nothing is uploaded until he gives the go and names the account. A package
+  built from `655f272` is staged on the Drive (OP-Hugging-Face/Ready/MycoNet),
+  staying there at his word ("Let's leave them in the drive for now"); this
+  card's pointer supersedes it, and it is rebuilt from the merge commit under
+  the handbook's P6 rules before any post.
 
 ## Next
 
@@ -28,7 +32,7 @@ pass their checks. **Updated:** 2026-12-31 UTC by Claude (AI).
 
 ## Log
 
-- 2026-12-31 UTC · Claude (AI) reworded the card's pointer to Glion-MycoNet: MycoNet inside Glion's shell, a one-way composite (the founder's wording) and the simplest demonstration of how the project's models compose, as Glion's card for it says (Glion #11, after an independent check).
+- 2026-12-31 UTC · Claude (AI) reworded the card's pointer to Glion-MycoNet: MycoNet's base network inside Glion's shell, a one-way composite architecture (the founder's wording) and the simplest demonstration of how the project's models compose, as Glion's card for it says (Glion #11, after an independent check). The pointer also says that the README's "MycoNet inside Glion" engines are other systems.
 - 2026-12-31 UTC · Claude (AI) took review round 4's notes (both reviewers approved): the shared script also refuses destinations under README.md or HF_RELEASE.json, reads unquoted HTML src and href, replaces an earlier build only if its files are unchanged (by SHA-256), and refuses release names that repeat ignoring case; its docstring names the link forms it checks; the test clone no longer prints git's detached-head note. A short check of that commit approved, with notes, also taken: reserved names are compared ignoring case, HTML links are read only inside tags, and the docstring says files under .cache/ need not be listed and are cleared with the rest. A second short check approved that commit's code; its notes are taken too: Markdown autolinks are not read as HTML tags, an attribute inside a code span is skipped, and the tests cover two link attributes in one tag.
 - 2026-12-31 UTC · Claude (AI) took review round 3's notes: the shared script refuses clashing destinations, repeated release names and a folder holding files its earlier build didn't write; one fence rule for rewriting and checking; links whose text is code are links; HTML src and href are checked; the README's Honest Crucible figure now stands beside the benchmark's one-parameter moving average (98.61%, same seeds, Glion's `benchmarks/honest-crucible/results.json`).
 - 2026-12-31 UTC · Claude (AI) took review round 2's notes on the release build, in the script shared with Glion: every release planned and checked before any is written, card links checked at build time, sources checked before clearing, release names validated, fences and link definitions handled more strictly, and a shared test file (guard, a whole run against a link to a throwaway clone, safe paths, link rules). Post a built folder with `hf upload OWNER/MycoNet dist/hf/MycoNet`.
